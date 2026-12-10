@@ -4,8 +4,7 @@
 [Quarto](https://quarto.org/)로 만들고 GitHub Pages로 배포합니다.
 
 - 사이트: https://heesohee.github.io/bio-edu/
-- 지금 올라간 강의: [Python-classes](https://github.com/heesohee/Python-classes) (01, 02), [scRNA-analysis](https://github.com/heesohee/scRNA-analysis) (01~04), [DNA-analysis](https://github.com/heesohee/DNA-analysis) (01)
-- 준비 중: RNA-analysis
+- 지금 올라간 강의: [Python-classes](https://github.com/heesohee/Python-classes) (01, 02), [scRNA-analysis](https://github.com/heesohee/scRNA-analysis) (01~04), [DNA-analysis](https://github.com/heesohee/DNA-analysis) (01), [RNA-analysis](https://github.com/heesohee/RNA-analysis) (01)
 
 ## 구조
 
@@ -43,6 +42,14 @@ quarto preview                               # 브라우저가 열리고, 고치
 3. `_quarto.yml`의 `navbar`에 메뉴를 추가하고, `<강의>/index.qmd` 소개 페이지를 씁니다.
 4. `.gitignore`에 `/<강의>/*/`를 추가합니다.
 5. `index.qmd` 홈 화면 카드의 `준비 중`을 `공개 중`으로 바꿉니다.
+
+### R로 계산하는 강의 (예: RNA-analysis)
+
+GitHub Actions에는 Python만 설치되어 있어서 R 코드는 이 사이트에서 다시 계산하지 않습니다.
+강의 저장소에서 `execute: freeze: auto`로 렌더링해 계산 결과(`_freeze/`)를 함께 올려 두고,
+`courses.yml`의 강의에 `freeze: _freeze`를 적으면 그 결과를 그대로 가져다 씁니다.
+강의 저장소의 페이지를 고쳤다면 그 저장소에서 다시 렌더링해 `_freeze/`를 갱신한 뒤 push해야 사이트에 반영됩니다.
+저장된 결과는 사이트 전체를 만들 때(`quarto render`)만 쓰이고, 파일 하나만 렌더링하면 R로 다시 계산하려고 합니다.
 
 ## 배포 (GitHub Pages)
 

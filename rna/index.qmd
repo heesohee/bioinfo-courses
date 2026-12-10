@@ -1,0 +1,34 @@
+---
+title: "RNA-seq 분석"
+description: "공개 데이터로 배우는 bulk RNA-seq 차등발현·기능 분석 (R, edgeR, GSEA)"
+---
+
+조직 속 RNA를 읽어 **유전자마다 얼마나 켜져 있는지 세고 → 두 그룹 사이에서 달라진 유전자와 기능을 찾고 → 그 결과가 믿을 만한지 확인하는** 과정을 다룹니다.
+실제 공개 데이터(근감소증 환자 20명, 건강한 고령자 20명의 허벅지 근육)를 처음부터 끝까지 분석하며, 모든 분석은 [RNA-analysis](https://github.com/heesohee/RNA-analysis) 저장소의 R 파이프라인으로 재현할 수 있습니다.
+
+## 강의 목록
+
+| 강의 | 배우는 것 | 실습 환경 |
+|---|---|---|
+| [01. 근감소증 근육 RNA-seq 분석](01-sarcopenia/index.qmd) | RNA-seq 기본 개념, 정규화(TMM)와 PCA, edgeR 차등발현, GO·KEGG·Hallmark 기능 분석(ORA, GSEA), 조직 혼입 점검과 민감도 분석 | 내 컴퓨터 (R, conda) |
+
+처음이라면 **[한눈에 보기](01-sarcopenia/overview.qmd) → [RNA-seq 입문 가이드](01-sarcopenia/basics.qmd) → [분석 결과 보고서](01-sarcopenia/report.qmd)** 순서로 읽으세요.
+
+## 실습 준비
+
+```bash
+git clone https://github.com/heesohee/RNA-analysis.git
+cd RNA-analysis
+conda env create -f environment.yml && conda activate rnaseq-analysis
+
+bash workflow/run_pipeline.sh   # 약 1분, 표와 그림을 results/에 저장
+quarto render site              # 강의 페이지를 내 컴퓨터에서 다시 만들기 (선택)
+```
+
+예제 count 데이터가 저장소에 들어 있어서 내려받을 것이 없습니다.
+FASTQ(원시 서열)부터 시작하려면 [FASTQ 전처리](01-sarcopenia/fastq.qmd)를 보세요.
+
+## 원본 자료
+
+코드, 예제 데이터, 설정 파일은 [heesohee/RNA-analysis](https://github.com/heesohee/RNA-analysis) 저장소에 있습니다.
+데이터 출처는 GEO [GSE111016](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111016) (Migliavacca *et al.*, 2019, *Nat Commun*)입니다.

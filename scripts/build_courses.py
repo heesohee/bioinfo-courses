@@ -9,6 +9,7 @@
     <course>/<lecture>/<lesson>.ipynb      강의 노트북 (맨 위에 제목과 실습 버튼을 붙인 사본)
     <course>/<lecture>/<lesson>.qmd        .py 예제 모음 페이지, 또는 강의 저장소의 .qmd 페이지 사본
     <course>/<lecture>/images/             .qmd 페이지가 쓰는 그림
+    _freeze/<course>/<lecture>/            강의 저장소에 저장해 둔 계산 결과 (courses.yml의 freeze)
     <course>/<lecture>/data/, data.zip     실습 데이터
     _sidebar.yml                           사이트 왼쪽 목차
 """
@@ -201,7 +202,44 @@ def build_page(course, lecture, lesson, lecture_src: Path, out_dir: Path):
             for path in lesson['code'])
         parts += ['::: {.callout-tip appearance="simple" icon=false}', '## 이 페이지의 코드',
                   '페이지에 나온 명령은 저장소 최상위 폴더에서 실행합니다.\n', links, ':::', '']
-    (out_dir / f'{lesson["slug"]}.qmd').write_text('\n'.join(parts) + body, encoding='utf-8')
+    header = '\n'.join(parts)
+    (out_dir / f'{lesson["slug"]}.qmd').write_text(header + body, encoding='utf-8')
+    if lecture.get('freeze'):
+        copy_frozen(lecture, lesson, lecture_src, out_dir, header)
+
+
+def copy_frozen(lecture, lesson, lecture_src: Path, out_dir: Path, header: str):
+    """강의 저장소가 저장해 둔 Quarto 계산 결과(_freeze)를 이 사이트의 _freeze로 옮긴다.
+
+    R 코드가 든 페이지도 이 결과가 있으면 다시 계산하지 않으므로, 사이트를 만들 때 R이 필요 없다.
+    페이지 위치와 제목이 바뀌므로 저장된 본문의 머리말, 그림 폴더 이름, 라이브러리 경로를 맞춰 준다.
+    """
+    frozen_root = lecture_src / lecture['freeze']
+    stem, slug = Path(lesson['page']).stem, lesson['slug']
+    src = frozen_root / stem
+    if not src.exists():                     # 계산할 코드가 없는 페이지
+        return
+    rel = out_dir.relative_to(ROOT)
+    dest = ROOT / '_freeze' / rel / slug
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(src, dest)
+
+    up = '../' * len(rel.parts)              # 강의 폴더에서 사이트 최상위 site_libs까지
+    for path in dest.glob('execute-results/*.json'):
+        data = json.loads(path.read_text(encoding='utf-8'))
+        result = data['result']
+        md = result['markdown']
+        m = FRONT_MATTER.match(md)
+        body = (md[m.end():] if m else md).replace(f'{stem}_files/', f'{slug}_files/')
+        result['markdown'] = header + body
+        result['includes'] = json.loads(re.sub(r'(?<=")site_libs/', up + 'site_libs/',
+                                               json.dumps(result.get('includes', {}), ensure_ascii=False)))
+        path.write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+
+    libs = frozen_root / 'site_libs'
+    if libs.exists():
+        shutil.copytree(libs, ROOT / '_freeze' / 'site_libs', dirs_exist_ok=True)
 
 
 # ---------------------------------------------------------------- 강의 소개 페이지, 목차
@@ -267,8 +305,10 @@ def main():
                 shutil.make_archive(str(out_dir / 'data'), 'zip', out_dir, 'data')
 
             # 실행하지 않는 강의는 노트북에 저장된 결과를 그대로 보여 준다.
-            (out_dir / '_metadata.yml').write_text(
-                yaml.safe_dump({'execute': {'enabled': bool(lecture.get('execute'))}}), encoding='utf-8')
+            # freeze가 있는 강의는 저장된 계산 결과만 쓰고 다시 계산하지 않는다.
+            execute = {'enabled': True, 'freeze': True} if lecture.get('freeze') \
+                else {'enabled': bool(lecture.get('execute'))}
+            (out_dir / '_metadata.yml').write_text(yaml.safe_dump({'execute': execute}), encoding='utf-8')
 
             build_lecture_index(course, lecture, out_dir)
             for lesson in lecture['lessons']:

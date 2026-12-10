@@ -29,6 +29,8 @@ website:
         href: python/index.qmd
       - text: DNA
         href: dna/index.qmd
+      - text: RNA-seq
+        href: rna/index.qmd
       - text: scRNA-seq
         href: scrna/index.qmd
     right:

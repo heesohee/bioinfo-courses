@@ -36,3 +36,18 @@ h1, h2, h3 { letter-spacing: -0.02em; font-weight: 700; }
 /* 다크 모드에서 회색 테두리 버튼이 묻히지 않게 */
 .quarto-dark .btn-outline-secondary { color: #d6dde0; border-color: #6c7a80; }
 .quarto-dark .btn-outline-secondary:hover { background: #2b3438; color: #fff; }
+
+/* 다크 모드에서 callout 제목 안의 `코드`가 흰 바탕에 흰 글씨로 묻히지 않게 */
+.quarto-dark .callout-title-container code { background: rgba(255, 255, 255, .12); color: inherit; }
+
+/* RNA-seq 강의: 핵심 숫자 카드와 분석 단계 카드 */
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .8rem; margin: 1.2rem 0 1.6rem; }
+.kpi { border: 1px solid rgba(127, 127, 127, .25); border-radius: .7rem; padding: .9rem 1rem; background: rgba(127, 127, 127, .06); }
+.kpi .value { font-size: 1.7rem; font-weight: 700; color: var(--bs-primary); line-height: 1.2; }
+.kpi .label { font-size: .85rem; opacity: .75; margin-top: .2rem; }
+.kpi.down .value { color: #3b8fd0; }
+.kpi.warn .value { color: #d39a2c; }
+.stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; margin: 1rem 0 1.5rem; }
+.stage { border-left: 4px solid var(--bs-primary); background: rgba(127, 127, 127, .07); padding: .7rem .9rem; border-radius: 4px; }
+.stage b { display: block; margin-bottom: .2rem; }
+.stage span { font-size: .9rem; opacity: .8; }

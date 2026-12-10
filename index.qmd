@@ -29,11 +29,11 @@ toc: false
 <p>전장 엑솜(WES) VCF의 QC, 변이 필터링, OncoPrint·Lollipop·스펙트럼 해석</p>
 <span class="tag live">공개 중</span>
 </a>
-<a class="course-card soon" href="https://github.com/heesohee/RNA-analysis">
+<a class="course-card" href="rna/index.html">
 <div class="emoji">🧪</div>
 <h3>RNA-seq 분석</h3>
-<p>발현량 정량부터 차등 발현 분석까지</p>
-<span class="tag soon">준비 중</span>
+<p>근감소증 공개 데이터로 정규화, 차등발현(edgeR), 경로 분석(GSEA)과 결과 해석까지</p>
+<span class="tag live">공개 중</span>
 </a>
 <a class="course-card" href="scrna/index.html">
 <div class="emoji">🔬</div>
