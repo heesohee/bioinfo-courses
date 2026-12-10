@@ -248,7 +248,7 @@ def copy_frozen(lecture, lesson, lecture_src: Path, out_dir: Path, header: str):
 
 
 # ---------------------------------------------------------------- 강의 소개 페이지, 목차
-def build_lecture_index(course, lecture, out_dir: Path):
+def build_lecture_index(course, lecture, lecture_src: Path, out_dir: Path):
     repo, branch, src = course['repo'], course['branch'], lecture['src']
     lines = ['---', yaml.safe_dump({'title': lecture['title'], 'description': lecture.get('description', '')},
                                    allow_unicode=True).strip(), '---', '', '## 이 강의에서 볼 것', '']
@@ -256,8 +256,16 @@ def build_lecture_index(course, lecture, out_dir: Path):
         lines.append(f'{i}. [{lesson["title"]}]({lesson["slug"]}.{page_ext(lesson)})')
     lines += ['', '## 자료', '']
     if lecture.get('slides'):
-        lines.append(f'- <i class="bi bi-file-earmark-ppt"></i> 강의 슬라이드: '
-                     f'[{lecture["slides"]}](https://github.com/{repo}/raw/{branch}/{src}/{lecture["slides"]})')
+        slides = lecture['slides']
+        if slides.lower().endswith('.pdf'):
+            # PDF는 사이트에 함께 올려 브라우저에서 바로 열리게 한다. (GitHub raw 링크는 누르면 바로 내려받아진다)
+            name = Path(slides).name
+            shutil.copy2(lecture_src / slides, out_dir / name)
+            lines.append(f'- <i class="bi bi-file-earmark-pdf"></i> 강의 슬라이드 (PDF, 새 탭에서 열림): '
+                         f'[{name}]({name}){{target="_blank"}}')
+        else:
+            lines.append(f'- <i class="bi bi-file-earmark-ppt"></i> 강의 슬라이드: '
+                         f'[{slides}](https://github.com/{repo}/raw/{branch}/{src}/{slides})')
     if lecture.get('data'):
         lines.append('- <i class="bi bi-download"></i> 실습 데이터: [data.zip](data.zip)')
     if src in ('.', ''):  # 저장소 최상위가 강의 폴더인 경우
@@ -315,7 +323,7 @@ def main():
                 else {'enabled': bool(lecture.get('execute'))}
             (out_dir / '_metadata.yml').write_text(yaml.safe_dump({'execute': execute}), encoding='utf-8')
 
-            build_lecture_index(course, lecture, out_dir)
+            build_lecture_index(course, lecture, lecture_src, out_dir)
             for lesson in lecture['lessons']:
                 if lesson.get('scripts'):
                     build_scripts_page(course, lecture, lesson, lecture_src, out_dir)

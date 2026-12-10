@@ -5,6 +5,7 @@ project:
   output-dir: _site
   resources:
     - "*/*/data.zip"
+    - "*/*/*.pdf"            # 강의 슬라이드 PDF (build_courses.py가 강의 폴더에 복사)
 
 metadata-files:
   - _sidebar.yml
