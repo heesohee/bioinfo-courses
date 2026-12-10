@@ -5,4 +5,6 @@ pandas
 numpy
 matplotlib
 seaborn
+scipy        # Python 04 통계
+scikit-learn # Python 04 통계 (PCA)
 dna-analysis @ git+https://github.com/heesohee/DNA-analysis.git   # DNA 강의 실행용 패키지

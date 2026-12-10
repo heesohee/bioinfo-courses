@@ -93,7 +93,8 @@ def action_buttons(course: dict, lecture: dict, lesson: dict) -> str:
         buttons.append('[<i class="bi bi-download"></i> 실습 데이터 (zip)](data.zip){.btn .btn-outline-primary .btn-sm role="button"}')
     if lesson.get('notebook'):
         gh = f'https://github.com/{repo}/blob/{branch}/{src}/{lesson["notebook"]}'
-        buttons.append(f'[<i class="bi bi-github"></i> 정답 노트북 보기]({gh}){{.btn .btn-outline-secondary .btn-sm role="button"}}')
+        label = '노트북 원본 보기' if lesson.get('practice') == lesson['notebook'] else '정답 노트북 보기'
+        buttons.append(f'[<i class="bi bi-github"></i> {label}]({gh}){{.btn .btn-outline-secondary .btn-sm role="button"}}')
     return ' '.join(buttons)
 
 
@@ -102,7 +103,7 @@ def build_notebook(course, lecture, lesson, lecture_src: Path, out_dir: Path):
 
     # 강의 저장소용 안내 칸은 빼고, 첫 '# 제목' 칸은 페이지 제목으로 옮긴다.
     nb['cells'] = [c for c in nb['cells'] if GUIDE_TAG not in ''.join(c['source'])]
-    head = first_heading(nb)
+    head = None if lesson.get('keep_heading') else first_heading(nb)
     if head:
         del nb['cells'][head[0]]
         while nb['cells'] and ''.join(nb['cells'][0]['source']).strip() == '****':
@@ -119,10 +120,14 @@ def build_notebook(course, lecture, lesson, lecture_src: Path, out_dir: Path):
     front = {'title': lesson['title']}
     if lesson.get('description'):
         front['description'] = lesson['description']
+    if lesson.get('practice') == lesson['notebook']:
+        how = '아래 노트북을 읽으며 흐름을 익히고, 같은 노트북을 Colab에서 열어 직접 실행해 보세요.'
+    else:
+        how = '아래는 정답이 채워진 노트북입니다. 읽으면서 흐름을 익히고, 직접 해 볼 때는 빈칸 노트북을 여세요.'
     callout = (
         '::: {.callout-tip appearance="simple" icon=false}\n'
         '## 이 페이지 사용법\n'
-        '아래는 정답이 채워진 노트북입니다. 읽으면서 흐름을 익히고, 직접 해 볼 때는 빈칸 노트북을 여세요.\n\n'
+        + how + '\n\n'
         + action_buttons(course, lecture, lesson) + '\n:::'
     )
     nb['cells'][:0] = [

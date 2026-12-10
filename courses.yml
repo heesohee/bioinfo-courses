@@ -15,6 +15,7 @@
 #       practice   "Colab에서 실습하기" 버튼으로 열 빈칸 노트북
 #       scripts    노트북 대신 .py 파일들을 한 페이지에 모아 보여 줄 때
 #       page       강의 저장소에 써 둔 Quarto 페이지(.qmd). 페이지 안의 images/ 그림도 함께 가져옵니다.
+#       keep_heading  true면 노트북의 첫 '# 제목' 칸을 페이지 제목으로 옮기지 않고 그대로 둡니다.
 #       code       page 위에 "이 페이지의 코드" 버튼으로 보여 줄 강의 저장소 폴더·파일 목록
 #     freeze    강의 저장소에 저장해 둔 Quarto 계산 결과(_freeze) 폴더 (src 기준).
 #               R처럼 사이트 빌드 환경에 없는 언어로 쓴 page는 다시 계산하지 않고 이 결과를 그대로 씁니다.
@@ -77,6 +78,24 @@ python:
           title: 데이터 연결·병합과 결측치
           notebook: answer/Answer_04_Handling.ipynb
           practice: 04_Handling.ipynb
+
+    - slug: 04-statistics
+      title: "04. 통계 분석"
+      description: 성적 데이터로 기초 통계와 검정을, 유전자 발현 데이터로 그룹 비교·상관·PCA를 해 봅니다.
+      src: 04_statistics
+      slides: statistics_v1.0.pptx
+      data: data
+      execute: true
+      lessons:
+        - slug: 01-basic
+          title: 기초 통계와 성적 데이터 분석
+          notebook: practice-1-2_basic.ipynb
+          practice: practice-1-2_basic.ipynb
+          keep_heading: true       # 첫 '# Pandas 몸풀기'는 제목이 아니라 소단원이라 남김
+        - slug: 02-gene
+          title: 유전자 발현 데이터 분석
+          notebook: practice-1-2_gene.ipynb
+          practice: practice-1-2_gene.ipynb
 
 scrna:
   title: 단일세포 RNA-seq 분석

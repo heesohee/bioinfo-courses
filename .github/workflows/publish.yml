@@ -32,6 +32,11 @@ jobs:
       - name: 패키지 설치
         run: pip install -r requirements.txt
 
+      - name: 그래프 한글 글꼴 설치 (Python 04 통계 노트북이 NanumBarunGothic을 씀)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-nanum
+          rm -rf ~/.cache/matplotlib
+
       - uses: quarto-dev/quarto-actions/setup@v2
 
       - name: 강의 저장소에서 노트북 가져오기
