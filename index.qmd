@@ -35,11 +35,11 @@ toc: false
 <p>발현량 정량부터 차등 발현 분석까지</p>
 <span class="tag soon">준비 중</span>
 </a>
-<a class="course-card soon" href="https://github.com/heesohee/scRNA-analysis">
+<a class="course-card" href="scrna/index.html">
 <div class="emoji">🔬</div>
 <h3>단일세포 RNA-seq 분석</h3>
-<p>클러스터링, 세포 간 상호작용, 궤적 분석</p>
-<span class="tag soon">준비 중</span>
+<p>QC부터 세포 유형, CNV, 분화 경로, TCR/BCR, 세포 간 신호, 공간전사체까지</p>
+<span class="tag live">공개 중</span>
 </a>
 </div>
 ```

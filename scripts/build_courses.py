@@ -7,7 +7,8 @@
 만들어지는 것 (모두 .gitignore 대상, 손으로 고치지 않음)
     <course>/<lecture>/index.qmd           강의 소개 페이지
     <course>/<lecture>/<lesson>.ipynb      강의 노트북 (맨 위에 제목과 실습 버튼을 붙인 사본)
-    <course>/<lecture>/<lesson>.qmd        .py 예제 모음 페이지
+    <course>/<lecture>/<lesson>.qmd        .py 예제 모음 페이지, 또는 강의 저장소의 .qmd 페이지 사본
+    <course>/<lecture>/images/             .qmd 페이지가 쓰는 그림
     <course>/<lecture>/data/, data.zip     실습 데이터
     _sidebar.yml                           사이트 왼쪽 목차
 """
@@ -171,13 +172,45 @@ def build_scripts_page(course, lecture, lesson, lecture_src: Path, out_dir: Path
     (out_dir / f'{lesson["slug"]}.qmd').write_text('\n'.join(parts), encoding='utf-8')
 
 
+# ---------------------------------------------------------------- 강의 저장소의 Quarto 페이지
+FRONT_MATTER = re.compile(r'\A---\n(.*?)\n---\n', re.S)
+IMAGE_REF = re.compile(r'\]\((images/[^)\s]+)')
+
+
+def build_page(course, lecture, lesson, lecture_src: Path, out_dir: Path):
+    """강의 저장소에 이미 써 둔 .qmd 페이지를 가져온다. 페이지가 쓰는 images/ 그림도 함께 복사한다."""
+    text = (lecture_src / lesson['page']).read_text(encoding='utf-8')
+    m = FRONT_MATTER.match(text)
+    front = yaml.safe_load(m.group(1)) if m else {}
+    body = text[m.end():] if m else text
+    front['title'] = lesson['title']                      # 목차와 같은 제목 (courses.yml 기준)
+    if lesson.get('description'):
+        front['description'] = lesson['description']
+
+    for rel in sorted(set(IMAGE_REF.findall(body))):
+        dest = out_dir / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(lecture_src / rel, dest)
+
+    parts = ['---', yaml.safe_dump(front, allow_unicode=True, sort_keys=False).strip(), '---', '']
+    if lesson.get('code'):
+        repo, branch = course['repo'], course['branch']
+        links = ' '.join(
+            f'[<i class="bi bi-github"></i> {path}](https://github.com/{repo}/tree/{branch}/{path})'
+            '{.btn .btn-outline-secondary .btn-sm role="button"}'
+            for path in lesson['code'])
+        parts += ['::: {.callout-tip appearance="simple" icon=false}', '## 이 페이지의 코드',
+                  '페이지에 나온 명령은 저장소 최상위 폴더에서 실행합니다.\n', links, ':::', '']
+    (out_dir / f'{lesson["slug"]}.qmd').write_text('\n'.join(parts) + body, encoding='utf-8')
+
+
 # ---------------------------------------------------------------- 강의 소개 페이지, 목차
 def build_lecture_index(course, lecture, out_dir: Path):
     repo, branch, src = course['repo'], course['branch'], lecture['src']
     lines = ['---', yaml.safe_dump({'title': lecture['title'], 'description': lecture.get('description', '')},
                                    allow_unicode=True).strip(), '---', '', '## 이 강의에서 볼 것', '']
     for i, lesson in enumerate(lecture['lessons'], 1):
-        lines.append(f'{i}. [{lesson["title"]}]({lesson["slug"]}.{"qmd" if lesson.get("scripts") else "ipynb"})')
+        lines.append(f'{i}. [{lesson["title"]}]({lesson["slug"]}.{page_ext(lesson)})')
     lines += ['', '## 자료', '']
     if lecture.get('slides'):
         lines.append(f'- <i class="bi bi-file-earmark-ppt"></i> 강의 슬라이드: '
@@ -188,6 +221,10 @@ def build_lecture_index(course, lecture, out_dir: Path):
     (out_dir / 'index.qmd').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
+def page_ext(lesson: dict) -> str:
+    return 'ipynb' if lesson.get('notebook') else 'qmd'
+
+
 def sidebar_entry(slug: str, course: dict) -> dict:
     contents = [{'text': '강의 소개', 'href': f'{slug}/index.qmd'}]
     for lecture in course['lectures']:
@@ -196,7 +233,7 @@ def sidebar_entry(slug: str, course: dict) -> dict:
             'section': lecture['title'],
             'href': f'{base}/index.qmd',
             'contents': [
-                {'text': l['title'], 'href': f'{base}/{l["slug"]}.{"qmd" if l.get("scripts") else "ipynb"}'}
+                {'text': l['title'], 'href': f'{base}/{l["slug"]}.{page_ext(l)}'}
                 for l in lecture['lessons']
             ],
         })
@@ -234,6 +271,8 @@ def main():
             for lesson in lecture['lessons']:
                 if lesson.get('scripts'):
                     build_scripts_page(course, lecture, lesson, lecture_src, out_dir)
+                elif lesson.get('page'):
+                    build_page(course, lecture, lesson, lecture_src, out_dir)
                 else:
                     build_notebook(course, lecture, lesson, lecture_src, out_dir)
             print(f'  {lecture["title"]}: {len(lecture["lessons"])}개 페이지')

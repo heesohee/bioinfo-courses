@@ -14,6 +14,8 @@
 #       notebook   사이트에 보여 줄 노트북 (보통 정답 노트북)
 #       practice   "Colab에서 실습하기" 버튼으로 열 빈칸 노트북
 #       scripts    노트북 대신 .py 파일들을 한 페이지에 모아 보여 줄 때
+#       page       강의 저장소에 써 둔 Quarto 페이지(.qmd). 페이지 안의 images/ 그림도 함께 가져옵니다.
+#       code       page 위에 "이 페이지의 코드" 버튼으로 보여 줄 강의 저장소 폴더·파일 목록
 
 python:
   title: Python으로 시작하는 데이터 분석
@@ -73,3 +75,76 @@ python:
           title: 데이터 연결·병합과 결측치
           notebook: answer/Answer_04_Handling.ipynb
           practice: 04_Handling.ipynb
+
+scrna:
+  title: 단일세포 RNA-seq 분석
+  description: QC부터 세포 유형 지정, CNV, 분화 경로, 면역수용체, 세포 간 신호, 공간전사체까지
+  repo: heesohee/scRNA-analysis
+  branch: main
+  lectures:
+    - slug: 01-start
+      title: "01. 시작하기"
+      description: scRNA-seq 분석이 어떤 순서로 진행되는지 보고, 예시 데이터로 전체 분석을 한 번 돌려 봅니다.
+      src: docs
+      lessons:
+        - slug: overview
+          title: scRNA-seq 분석의 큰 흐름
+          page: 01-overview.qmd
+        - slug: setup
+          title: 실습 준비와 예시 데이터
+          page: 02-setup.qmd
+          code: [run_example.sh, data/make_example_data.py, config.yaml]
+
+    - slug: 02-preprocessing
+      title: "02. 전처리와 세포 유형"
+      description: 품질이 낮은 세포를 거르고, 샘플을 합쳐 클러스터를 만든 뒤, 클러스터에 세포 유형 이름을 붙입니다.
+      src: docs
+      lessons:
+        - slug: qc
+          title: QC와 정규화
+          page: 03-qc.qmd
+          code: [preprocessing/scrna_steps/processing.py]
+        - slug: integration
+          title: 샘플 통합과 클러스터링
+          page: 04-integration.qmd
+          code: [preprocessing/scrna_steps/processing.py]
+        - slug: annotation
+          title: 세포 유형, DEG, 유전자 세트
+          page: 05-annotation.qmd
+          code: [preprocessing/scrna_steps/annotation.py, preprocessing/run_preprocessing.py]
+
+    - slug: 03-advanced
+      title: "03. 심화 분석"
+      description: 전처리 결과에서 출발해 종양 세포의 CNV, 분화 경로, TCR/BCR, 세포 간 신호를 분석합니다.
+      src: docs
+      lessons:
+        - slug: infercnv
+          title: CNV 추정 (inferCNV)
+          page: 06-infercnv.qmd
+          code: [infercnv]
+        - slug: trajectory
+          title: 분화 경로와 pseudotime
+          page: 07-trajectory.qmd
+          code: [trajectory]
+        - slug: repertoire
+          title: TCR/BCR 분석 (CoNGA)
+          page: 08-repertoire.qmd
+          code: [repertoire]
+        - slug: cellchat
+          title: 세포 간 신호 (CellChat)
+          page: 09-cellchat.qmd
+          code: [cellchat]
+
+    - slug: 04-spatial
+      title: "04. 공간전사체 (Visium)"
+      description: 조직 위의 spot마다 측정한 발현으로 세포 유형과 유전자가 어디에 있는지 봅니다.
+      src: docs
+      lessons:
+        - slug: visium-build
+          title: Visium 객체 만들기와 세포 유형 연결
+          page: 10-visium-build.qmd
+          code: [visium, config.R]
+        - slug: visium-plots
+          title: 조직 위에 그리기
+          page: 11-visium-plots.qmd
+          code: [visium, R/utils.R]

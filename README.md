@@ -4,12 +4,12 @@
 [Quarto](https://quarto.org/)로 만들고 GitHub Pages로 배포합니다.
 
 - 사이트: https://heesohee.github.io/bio-edu/
-- 지금 올라간 강의: [Python-classes](https://github.com/heesohee/Python-classes) (01, 02)
-- 준비 중: DNA-analysis, RNA-analysis, scRNA-analysis
+- 지금 올라간 강의: [Python-classes](https://github.com/heesohee/Python-classes) (01, 02), [scRNA-analysis](https://github.com/heesohee/scRNA-analysis) (01~04)
+- 준비 중: DNA-analysis, RNA-analysis
 
 ## 구조
 
-강의 내용(노트북, 데이터)은 **각 강의 저장소에 그대로** 두고, 이 저장소는 그것을 가져와 예쁘게 보여 주는 역할만 합니다.
+강의 내용(노트북, Quarto 페이지, 데이터)은 **각 강의 저장소에 그대로** 두고, 이 저장소는 그것을 가져와 예쁘게 보여 주는 역할만 합니다.
 
 ```
 bio-edu/

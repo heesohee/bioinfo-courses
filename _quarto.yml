@@ -27,6 +27,8 @@ website:
         href: index.qmd
       - text: Python
         href: python/index.qmd
+      - text: scRNA-seq
+        href: scrna/index.qmd
     right:
       - icon: github
         href: https://github.com/heesohee
