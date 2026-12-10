@@ -36,9 +36,9 @@ website:
 
 format:
   html:
-    theme:
-      light: [cosmo, styles/light.scss]
+    theme:              # 먼저 적은 테마가 기본입니다 (지금은 어두운 화면이 기본, 오른쪽 위 스위치로 밝은 화면)
       dark: [darkly, styles/dark.scss]
+      light: [cosmo, styles/light.scss]
     css: styles/site.css
     include-in-header: styles/fonts.html
     toc: true
