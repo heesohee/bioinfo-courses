@@ -148,3 +148,23 @@ scrna:
           title: 조직 위에 그리기
           page: 11-visium-plots.qmd
           code: [visium, R/utils.R]
+
+dna:
+  title: DNA 변이 분석
+  description: 전장 엑솜(WES) VCF로 배우는 변이 QC, 필터링, 시각화
+  repo: heesohee/DNA-analysis
+  branch: main
+  lectures:
+    - slug: 01-wes
+      title: "01. WES 변이 분석"
+      description: VCF를 읽어 품질을 점검하고, 의미 있는 변이를 골라 OncoPrint·Lollipop·스펙트럼·동시 발생으로 해석합니다.
+      src: .                      # 저장소 최상위
+      data: data
+      execute: true               # dna_analysis 패키지로 매번 다시 실행 (requirements.txt에 설치)
+      lessons:
+        - slug: analysis
+          title: WES 변이 분석 보고서
+          description: QC부터 OncoPrint·동시 발생 분석까지
+          page: analysis.qmd
+          code:
+            - src/dna_analysis

@@ -1,0 +1,34 @@
+---
+title: "DNA 변이 분석"
+description: "전장 엑솜(WES) VCF로 배우는 변이 QC, 필터링, 시각화"
+---
+
+전장 엑솜(WES) 시퀀싱 결과인 VCF 파일을 읽어, **품질을 점검하고 → 의미 있는 변이를 골라내고 → 그림으로 해석하는** 과정을 다룹니다.
+모든 분석은 [dna_analysis](https://github.com/heesohee/DNA-analysis) Python 패키지로 만들어져 있어서, 페이지의 코드를 그대로 따라 실행할 수 있습니다.
+
+## 강의 목록
+
+| 강의 | 배우는 것 | 실습 환경 |
+|---|---|---|
+| [01. WES 변이 분석](01-wes/index.qmd) | VCF 구조(CSQ, GT·AD·DP·GQ), QC 지표(Ti/Tv, 이형/동형 비율), 변이 필터링, OncoPrint·Lollipop·SNV 스펙트럼, 유전자 동시 발생 검정 | 내 컴퓨터 |
+
+::: {.callout-warning}
+실습 데이터는 교육용 **합성 데이터**(10샘플 × 100변이)입니다. 분석 방법을 익히는 용도로만 쓰세요.
+:::
+
+## 실습 준비
+
+```bash
+git clone https://github.com/heesohee/DNA-analysis.git
+cd DNA-analysis
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+
+python -m dna_analysis data/synthetic_wes_annotated.vcf -o results   # 표와 그림을 results/에 저장
+```
+
+`cyvcf2`는 Linux·macOS용 설치 파일만 있습니다. Windows에서는 WSL을 쓰세요.
+
+## 원본 자료
+
+코드, 데이터, 테스트는 [heesohee/DNA-analysis](https://github.com/heesohee/DNA-analysis) 저장소에 있습니다.

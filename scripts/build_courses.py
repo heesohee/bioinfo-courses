@@ -217,7 +217,10 @@ def build_lecture_index(course, lecture, out_dir: Path):
                      f'[{lecture["slides"]}](https://github.com/{repo}/raw/{branch}/{src}/{lecture["slides"]})')
     if lecture.get('data'):
         lines.append('- <i class="bi bi-download"></i> 실습 데이터: [data.zip](data.zip)')
-    lines.append(f'- <i class="bi bi-github"></i> 원본 폴더: [{src}](https://github.com/{repo}/tree/{branch}/{src})')
+    if src in ('.', ''):  # 저장소 최상위가 강의 폴더인 경우
+        lines.append(f'- <i class="bi bi-github"></i> 원본 저장소: [{repo}](https://github.com/{repo})')
+    else:
+        lines.append(f'- <i class="bi bi-github"></i> 원본 폴더: [{src}](https://github.com/{repo}/tree/{branch}/{src})')
     (out_dir / 'index.qmd').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 

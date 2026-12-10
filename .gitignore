@@ -7,6 +7,7 @@
 /_src/
 /_sidebar.yml
 /python/*/
+/dna/*/
 /scrna/*/
 
 # 기타

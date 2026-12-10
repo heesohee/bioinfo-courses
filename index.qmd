@@ -23,11 +23,11 @@ toc: false
 <p>Python 기초 문법과 모듈, pandas로 데이터를 불러오고 요약·병합하기</p>
 <span class="tag live">공개 중</span>
 </a>
-<a class="course-card soon" href="https://github.com/heesohee/DNA-analysis">
+<a class="course-card" href="dna/index.html">
 <div class="emoji">🧬</div>
-<h3>DNA 분석</h3>
-<p>전장 엑솜(WES) 변이 분석</p>
-<span class="tag soon">준비 중</span>
+<h3>DNA 변이 분석</h3>
+<p>전장 엑솜(WES) VCF의 QC, 변이 필터링, OncoPrint·Lollipop·스펙트럼 해석</p>
+<span class="tag live">공개 중</span>
 </a>
 <a class="course-card soon" href="https://github.com/heesohee/RNA-analysis">
 <div class="emoji">🧪</div>

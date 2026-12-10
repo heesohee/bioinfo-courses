@@ -5,3 +5,4 @@ pandas
 numpy
 matplotlib
 seaborn
+dna-analysis @ git+https://github.com/heesohee/DNA-analysis.git   # DNA 강의 실행용 패키지

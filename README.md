@@ -4,8 +4,8 @@
 [Quarto](https://quarto.org/)로 만들고 GitHub Pages로 배포합니다.
 
 - 사이트: https://heesohee.github.io/bio-edu/
-- 지금 올라간 강의: [Python-classes](https://github.com/heesohee/Python-classes) (01, 02), [scRNA-analysis](https://github.com/heesohee/scRNA-analysis) (01~04)
-- 준비 중: DNA-analysis, RNA-analysis
+- 지금 올라간 강의: [Python-classes](https://github.com/heesohee/Python-classes) (01, 02), [scRNA-analysis](https://github.com/heesohee/scRNA-analysis) (01~04), [DNA-analysis](https://github.com/heesohee/DNA-analysis) (01)
+- 준비 중: RNA-analysis
 
 ## 구조
 
