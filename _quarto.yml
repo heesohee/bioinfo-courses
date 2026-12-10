@@ -1,0 +1,56 @@
+# 사이트 전체 설정
+# 강의 목차(사이드바)는 scripts/build_courses.py가 courses.yml을 읽어 _sidebar.yml로 만듭니다.
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - "*/*/data.zip"
+
+metadata-files:
+  - _sidebar.yml
+
+lang: ko
+
+website:
+  title: "Bio-Edu"
+  description: "생물정보 데이터 분석을 처음 배우는 사람을 위한 강의 모음"
+  site-url: https://heesohee.github.io/bio-edu/
+  repo-url: https://github.com/heesohee/bio-edu
+  page-navigation: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    left:
+      - text: 홈
+        href: index.qmd
+      - text: Python
+        href: python/index.qmd
+    right:
+      - icon: github
+        href: https://github.com/heesohee
+        aria-label: GitHub
+  page-footer:
+    center: "Bio-Edu · 강의 자료는 각 저장소의 라이선스를 따릅니다."
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/light.scss]
+      dark: [darkly, styles/dark.scss]
+    css: styles/site.css
+    include-in-header: styles/fonts.html
+    toc: true
+    toc-title: 이 페이지에서
+    toc-depth: 2
+    code-copy: true
+    code-overflow: wrap
+    highlight-style: github
+    smooth-scroll: true
+    anchor-sections: true
+
+execute:
+  freeze: false
+  error: true      # 실행 중 오류가 나도 사이트는 만들어지고, 오류 내용이 그 칸에 보입니다.
+  warning: false

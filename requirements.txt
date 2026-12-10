@@ -1,0 +1,7 @@
+# 사이트를 만들 때 필요한 패키지
+pyyaml       # courses.yml 읽기
+jupyter      # 노트북 실행
+pandas
+numpy
+matplotlib
+seaborn

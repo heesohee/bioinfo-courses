@@ -1,0 +1,39 @@
+---
+title: "Python으로 시작하는 데이터 분석"
+description: "Python 기초부터 pandas 데이터 분석까지, 생물정보 분석을 위한 첫걸음"
+---
+
+프로그래밍이 처음인 사람도 따라올 수 있도록 만든 Python 강의입니다.
+각 강의는 **슬라이드 → 실습 노트북 → 정답** 순서로 진행합니다.
+
+## 강의 목록
+
+| 강의 | 배우는 것 | 실습 환경 |
+|---|---|---|
+| [01. Python 기초](01-basics/index.qmd) | 라이브러리·모듈 불러오기, 내가 만든 `.py` 파일, 파일 읽기·쓰기 | Colab 또는 내 컴퓨터 |
+| [02. pandas 데이터 분석](02-pandas/index.qmd) | DataFrame 만들기, 데이터 추출·요약·그룹화, 병합과 결측치 처리 | Colab 또는 내 컴퓨터 |
+
+## 실습 준비
+
+::: {.panel-tabset}
+### Google Colab (추천)
+
+설치할 것이 없습니다. 각 페이지의 **Colab에서 실습하기** 버튼을 누르면 빈칸 노트북이 열립니다.
+데이터가 필요한 강의는 **실습 데이터 (zip)** 를 내려받아 압축을 푼 뒤, Colab 왼쪽 📁 파일 패널에 `data` 폴더째 올리세요.
+
+### 내 컴퓨터
+
+```bash
+git clone https://github.com/heesohee/Python-classes.git
+cd Python-classes
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+jupyter notebook
+```
+
+노트북은 **그 노트북이 들어 있는 폴더에서** 여세요. 데이터 경로가 노트북 위치 기준(`./data/...`)입니다.
+:::
+
+## 원본 자료
+
+노트북, 데이터, 슬라이드 원본은 [heesohee/Python-classes](https://github.com/heesohee/Python-classes) 저장소에 있습니다.

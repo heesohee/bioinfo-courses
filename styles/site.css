@@ -1,0 +1,38 @@
+/* 본문 가독성 */
+body { line-height: 1.75; word-break: keep-all; }
+h1, h2, h3 { letter-spacing: -0.02em; font-weight: 700; }
+.navbar { border-bottom: 1px solid rgba(127, 127, 127, .15); }
+
+/* 홈 화면 */
+.hero { padding: 1.5rem 0 1.5rem; }
+.hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: .75rem; }
+.hero .lead { font-size: 1.15rem; opacity: .8; max-width: 40rem; }
+.hero .btn { margin-top: 1.25rem; margin-right: .5rem; }
+
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.1rem; margin: 1.5rem 0 3rem; }
+.course-card { display: block; border: 1px solid rgba(127, 127, 127, .22); border-radius: .9rem; padding: 1.3rem 1.3rem 1.1rem;
+  text-decoration: none !important; color: inherit !important; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.course-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, .08); border-color: var(--bs-primary); }
+.course-card .emoji { font-size: 1.8rem; line-height: 1; }
+.course-card h3 { font-size: 1.1rem; margin: .8rem 0 .4rem; }
+.course-card p { font-size: .92rem; opacity: .75; margin: 0 0 .9rem; line-height: 1.6; }
+.course-card .tag { display: inline-block; font-size: .75rem; font-weight: 600; padding: .15rem .55rem; border-radius: 999px; }
+.tag.live { background: rgba(42, 127, 111, .14); color: var(--bs-primary); }
+.tag.soon { background: rgba(127, 127, 127, .15); opacity: .8; }
+.course-card.soon { opacity: .65; }
+
+.steps ul { counter-reset: step; list-style: none; padding-left: 0; }
+.steps li { counter-increment: step; position: relative; padding: .2rem 0 .9rem 2.6rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: .15rem; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--bs-primary); color: #fff; font-weight: 700; font-size: .9rem; display: flex; align-items: center; justify-content: center; }
+
+/* 강의 페이지의 버튼 칸 */
+.callout .btn { margin: .25rem .3rem .25rem 0; }
+.cell-output-display table { font-size: .85rem; }
+
+/* 결과 그래프가 본문 폭을 넘지 않게 */
+.cell-output-display img { max-width: 100%; height: auto; }
+
+/* 다크 모드에서 회색 테두리 버튼이 묻히지 않게 */
+.quarto-dark .btn-outline-secondary { color: #d6dde0; border-color: #6c7a80; }
+.quarto-dark .btn-outline-secondary:hover { background: #2b3438; color: #fff; }

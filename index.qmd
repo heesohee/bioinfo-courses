@@ -1,0 +1,53 @@
+---
+pagetitle: "Bio-Edu · 생물정보 데이터 분석 강의"
+page-layout: full
+toc: false
+---
+
+::: {.hero}
+# 생물정보 데이터 분석, 처음부터 차근차근
+
+[Python 기초부터 유전체·전사체 분석까지, 실습 노트북과 데이터를 함께 제공하는 강의 모음입니다.]{.lead}
+
+[강의 시작하기](python/index.qmd){.btn .btn-primary .btn-lg role="button"}
+[GitHub](https://github.com/heesohee){.btn .btn-outline-secondary .btn-lg role="button"}
+:::
+
+## 강의
+
+```{=html}
+<div class="course-grid">
+<a class="course-card" href="python/index.html">
+<div class="emoji">🐍</div>
+<h3>Python으로 시작하는 데이터 분석</h3>
+<p>Python 기초 문법과 모듈, pandas로 데이터를 불러오고 요약·병합하기</p>
+<span class="tag live">공개 중</span>
+</a>
+<a class="course-card soon" href="https://github.com/heesohee/DNA-analysis">
+<div class="emoji">🧬</div>
+<h3>DNA 분석</h3>
+<p>전장 엑솜(WES) 변이 분석</p>
+<span class="tag soon">준비 중</span>
+</a>
+<a class="course-card soon" href="https://github.com/heesohee/RNA-analysis">
+<div class="emoji">🧪</div>
+<h3>RNA-seq 분석</h3>
+<p>발현량 정량부터 차등 발현 분석까지</p>
+<span class="tag soon">준비 중</span>
+</a>
+<a class="course-card soon" href="https://github.com/heesohee/scRNA-analysis">
+<div class="emoji">🔬</div>
+<h3>단일세포 RNA-seq 분석</h3>
+<p>클러스터링, 세포 간 상호작용, 궤적 분석</p>
+<span class="tag soon">준비 중</span>
+</a>
+</div>
+```
+
+## 이렇게 공부하세요
+
+::: {.steps}
+- **페이지를 읽으며 흐름을 익힙니다.** 각 페이지는 정답이 채워진 노트북이라 코드와 결과를 함께 볼 수 있어요.
+- **Colab에서 직접 해 봅니다.** 페이지 위의 *Colab에서 실습하기* 버튼을 누르면 빈칸 노트북이 열립니다. 설치는 필요 없어요.
+- **데이터는 zip으로 받습니다.** 데이터가 필요한 강의는 *실습 데이터* 버튼으로 내려받아 Colab 왼쪽 파일 패널에 올리세요.
+:::
