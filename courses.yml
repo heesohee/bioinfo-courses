@@ -207,3 +207,45 @@ rna:
           title: 폐쇄망 서버 배포
           page: offline.qmd
           code: [environment.yml, environment-fastq.yml]
+
+protein:
+  title: 단백질 구조와 단백질-리간드 상호작용
+  description: DeepChem과 AlphaFold로 배우는 구조 기반 신약개발(SBDD) — 도킹, 결합 친화도 예측, 구조 예측
+  repo: heesohee/Protein-analysis
+  branch: main
+  lectures:
+    - slug: 01-sch-workshop
+      title: "01. 단백질-리간드 상호작용 모델링 (2026 순천향대 워크숍)"
+      description: 포켓 탐색과 도킹, Fingerprint·ACNN 결합 친화도 예측, AlphaFold 예측 구조로 도킹까지 이어지는 통합 파이프라인을 배웁니다.
+      src: 교육/2026_sch-workshop
+      slides: slides/sch-workshop-lecture_v1.2.pdf
+      execute: false              # Colab 전용 설치 코드(conda, ColabFold, GPU)가 있어 노트북에 저장된 결과를 그대로 씁니다
+      lessons:
+        - slug: 01-sbdd           # 강의 노트끼리 서로 링크하므로 slug를 파일 이름과 같게 둡니다
+          title: SBDD 기초
+          description: 단백질-리간드 결합의 원리, 결합 친화도와 자유에너지, 도킹의 3단계, 단백질 구조의 출처
+          page: 01-sbdd.qmd
+        - slug: 02-docking
+          title: 단백질-리간드 도킹
+          description: PDBbind, 구조 정제, 포켓 탐색, Pose 생성과 점수화, 분자 인코딩, 결합 친화도 예측
+          page: 02-docking.qmd
+        - slug: practice-1
+          title: "실습 1. 포켓 탐색, 도킹, 결합 친화도 예측"
+          notebook: notebooks/01_protein_ligand_modeling.ipynb
+          practice: notebooks/01_protein_ligand_modeling.ipynb
+        - slug: 03-acnn
+          title: 딥러닝 기반 ACNN
+          description: 원자의 3D 거리에서 특징을 스스로 배우는 Atomic Convolutional Neural Network
+          page: 03-acnn.qmd
+        - slug: practice-2
+          title: "실습 2. 원자 합성곱(ACNN)"
+          notebook: notebooks/02_atomic_convolutions.ipynb
+          practice: notebooks/02_atomic_convolutions.ipynb
+        - slug: 04-alphafold
+          title: AlphaFold 기반 구조 예측
+          description: CASP, AlphaFold와 그 생태계, MSA, ColabFold 파이프라인, 예측 구조 기반 도킹
+          page: 04-alphafold.qmd
+        - slug: practice-3
+          title: "실습 3. 서열에서 도킹까지"
+          notebook: notebooks/03_deepchem_alphafold.ipynb
+          practice: notebooks/03_assignment_template.ipynb

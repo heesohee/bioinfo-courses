@@ -1,0 +1,28 @@
+---
+title: "단백질 구조와 단백질-리간드 상호작용"
+description: "DeepChem과 AlphaFold로 배우는 구조 기반 신약개발(SBDD) — 도킹, 결합 친화도 예측, 구조 예측"
+---
+
+단백질 구조에서 출발해 **리간드가 어디에(포켓 탐색), 어떻게(도킹), 얼마나 강하게(결합 친화도) 붙는지 예측하는** 과정을 다룹니다.
+실험 구조가 없는 단백질은 AlphaFold로 서열에서 구조를 예측한 뒤 같은 흐름으로 도킹까지 이어 갑니다.
+강의 노트와 실습 노트북은 [Protein-analysis](https://github.com/heesohee/Protein-analysis) 저장소에 있습니다.
+
+## 강의 목록
+
+| 강의 | 배우는 것 | 실습 환경 |
+|---|---|---|
+| [01. 단백질-리간드 상호작용 모델링 (2026 순천향대 워크숍)](01-sch-workshop/index.qmd) | SBDD 기초, 결합 친화도와 ΔG, 포켓 탐색과 Vina 도킹, Fingerprint·Random Forest와 ACNN으로 결합 친화도 예측, ColabFold 구조 예측과 예측 구조 기반 도킹 | Google Colab (실습 3은 GPU) |
+
+강의 노트와 실습을 번갈아 보도록 구성되어 있습니다.
+**[SBDD 기초](01-sch-workshop/01-sbdd.qmd) → [단백질-리간드 도킹](01-sch-workshop/02-docking.qmd) → [실습 1](01-sch-workshop/practice-1.ipynb) → [딥러닝 기반 ACNN](01-sch-workshop/03-acnn.qmd) → [실습 2](01-sch-workshop/practice-2.ipynb) → [AlphaFold 기반 구조 예측](01-sch-workshop/04-alphafold.qmd) → [실습 3](01-sch-workshop/practice-3.ipynb)**
+
+## 실습 준비
+
+설치할 것이 없습니다. 각 실습 페이지 위의 **Colab에서 실습하기** 버튼으로 노트북을 열고, 맨 위의 환경 설정 칸부터 차례로 실행하세요.
+실습 3(ColabFold 구조 예측)은 Colab 메뉴의 **런타임 → 런타임 유형 변경**에서 GPU를 켜야 합니다.
+
+## 원본 자료
+
+강의 슬라이드(PDF), 노트북, 강의 노트 원본은 [heesohee/Protein-analysis](https://github.com/heesohee/Protein-analysis) 저장소의 `교육/2026_sch-workshop` 폴더에 있습니다.
+실습 2와 3은 [DeepChem 튜토리얼](https://github.com/deepchem/deepchem/tree/master/examples/tutorials)을 한국어로 옮기고 워크숍에 맞게 고친 것입니다.
+강의 슬라이드와 강의 노트의 저작권은 (주)인실리코젠에 있습니다.

@@ -33,6 +33,8 @@ website:
         href: rna/index.qmd
       - text: scRNA-seq
         href: scrna/index.qmd
+      - text: 단백질
+        href: protein/index.qmd
     right:
       - icon: github
         href: https://github.com/heesohee

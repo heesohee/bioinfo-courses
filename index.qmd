@@ -41,6 +41,12 @@ toc: false
 <p>QC부터 세포 유형, CNV, 분화 경로, TCR/BCR, 세포 간 신호, 공간전사체까지</p>
 <span class="tag live">공개 중</span>
 </a>
+<a class="course-card" href="protein/index.html">
+<div class="emoji">💊</div>
+<h3>단백질 구조와 단백질-리간드 상호작용</h3>
+<p>포켓 탐색과 도킹, 결합 친화도 예측(Random Forest, ACNN), AlphaFold 예측 구조로 도킹까지</p>
+<span class="tag live">공개 중</span>
+</a>
 </div>
 ```
 
