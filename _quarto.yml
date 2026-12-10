@@ -12,10 +12,10 @@ metadata-files:
 lang: ko
 
 website:
-  title: "Bio-Edu"
+  title: "Bioinfo Courses"
   description: "생물정보 데이터 분석을 처음 배우는 사람을 위한 강의 모음"
-  site-url: https://heesohee.github.io/bio-edu/
-  repo-url: https://github.com/heesohee/bio-edu
+  site-url: https://heesohee.github.io/bioinfo-courses/
+  repo-url: https://github.com/heesohee/bioinfo-courses
   page-navigation: true
   back-to-top-navigation: true
   search:
@@ -33,14 +33,16 @@ website:
         href: rna/index.qmd
       - text: scRNA-seq
         href: scrna/index.qmd
-      - text: 단백질
+      - text: Protein
         href: protein/index.qmd
     right:
+      - text: About
+        href: https://heesohee.github.io/
       - icon: github
         href: https://github.com/heesohee
         aria-label: GitHub
   page-footer:
-    center: "Bio-Edu · 강의 자료는 각 저장소의 라이선스를 따릅니다."
+    center: "Bioinfo Courses · 강의 자료는 각 저장소의 라이선스를 따릅니다."
 
 format:
   html:

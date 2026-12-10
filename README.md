@@ -1,18 +1,18 @@
-# Bio-Edu
+# Bioinfo Courses
 
 생물정보 데이터 분석 강의를 한곳에 모아 보여 주는 웹사이트입니다.
 [Quarto](https://quarto.org/)로 만들고 GitHub Pages로 배포합니다.
 
-- 사이트: https://heesohee.github.io/bio-edu/
+- 사이트: https://heesohee.github.io/bioinfo-courses/
 - 지금 올라간 강의: [Python-classes](https://github.com/heesohee/Python-classes) (01, 02), [scRNA-analysis](https://github.com/heesohee/scRNA-analysis) (01~04), [DNA-analysis](https://github.com/heesohee/DNA-analysis) (01), [RNA-analysis](https://github.com/heesohee/RNA-analysis) (01), [Protein-analysis](https://github.com/heesohee/Protein-analysis) (01)
-- scRNA-seq 강의 바로가기: https://heesohee.github.io/bio-edu/scrna/
+- scRNA-seq 강의 바로가기: https://heesohee.github.io/bioinfo-courses/scrna/
 
 ## 구조
 
 강의 내용(노트북, Quarto 페이지, 데이터)은 **각 강의 저장소에 그대로** 두고, 이 저장소는 그것을 가져와 예쁘게 보여 주는 역할만 합니다.
 
 ```
-bio-edu/
+bioinfo-courses/
 ├── courses.yml              어떤 강의를 어떤 순서로 보여 줄지 (여기만 고치면 됨)
 ├── scripts/build_courses.py 강의 저장소에서 노트북·데이터를 가져와 페이지로 만드는 스크립트
 ├── _quarto.yml              사이트 설정 (메뉴, 테마)

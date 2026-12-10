@@ -4,7 +4,7 @@ description: "Python 기초부터 pandas 데이터 분석, 통계까지, 생물�
 ---
 
 프로그래밍이 처음인 사람도 따라올 수 있도록 만든 Python 강의입니다.
-각 강의는 **슬라이드 → 실습 노트북 → 정답** 순서로 진행합니다.
+각 강의는 **실습 노트북 → 정답** 순서로 진행합니다. 2024년 의료 인공지능 부트캠프에서 직접 진행한 강의를 정리했습니다.
 
 ## 강의 목록
 
@@ -37,4 +37,4 @@ jupyter notebook
 
 ## 원본 자료
 
-노트북, 데이터, 슬라이드 원본은 [heesohee/Python-classes](https://github.com/heesohee/Python-classes) 저장소에 있습니다.
+노트북과 데이터 원본은 [heesohee/Python-classes](https://github.com/heesohee/Python-classes) 저장소에 있습니다.

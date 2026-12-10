@@ -1,5 +1,5 @@
 ---
-pagetitle: "Bio-Edu · 생물정보 데이터 분석 강의"
+pagetitle: "Bioinfo Courses · 생물정보 데이터 분석 강의"
 page-layout: full
 toc: false
 ---
